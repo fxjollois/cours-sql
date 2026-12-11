@@ -90,6 +90,11 @@ SELECT COUNT(DISTINCT CodeCli)
 	FROM Commande;
 ```
 
+```sql
+SELECT CodeCli, COUNT(*)
+	FROM Commande
+	GROUP BY CodeCli;
+```
 
 ## Exercices
 
