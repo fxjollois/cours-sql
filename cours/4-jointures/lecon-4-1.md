@@ -29,12 +29,12 @@ SELECT RefProd, NomProd, Categorie.*
 	FROM Produit NATURAL JOIN Categorie;
 ```
 
-Ce processus nous permet aussi de se faire des restrictions sur un attribut d'une table pour qu'elles soient répercuter sur l'autre. Par exemple, ici, on ne retient que les produits fournis par des entreprises françaises.
+Ce processus nous permet aussi de se faire des restrictions sur un attribut d'une table pour qu'elles soient répercuter sur l'autre. Par exemple, ici, on ne retient que les desserts.
 
 ```sql
-SELECT NomProd, Societe
-	FROM Produit NATURAL JOIN Fournisseur
-	WHERE Pays = "France";
+SELECT RefProd, NomProd
+	FROM Produit NATURAL JOIN Categorie
+	WHERE NomCateg = "Desserts";
 ```
 
 Mais il est d'autant plus intéressant quand on veut faire des agrégats. Par exemple, si nous souhaitons connaître le nombre de produits par catégorie, plutôt que de présenter les codes de catégorie, nous allons chercher à présenter le nom des catégories. Le résultat sera ainsi plus parlant.
