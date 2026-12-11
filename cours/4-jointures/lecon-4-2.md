@@ -20,13 +20,13 @@ SELECT *
 
 De même pour les jointures naturelles, il est possible de réaliser d'autres opérations, en plus de la jointure. 
 
-Si nous souhaitons refaire la requête récupérant les produits (nom du produit et du fournisseur) fournis par des entreprises françaises, nous aurons la requête suivante.
+Si nous souhaitons refaire la requête récupérant les desserts (nom du produit et du fournisseur), nous aurons la requête suivante.
 
 ```sql
-SELECT NomProd, Societe
-	FROM Produit INNER JOIN Fournisseur
-		USING (NoFour)
-	WHERE Pays = "France";
+SELECT RefProd, NomProd
+	FROM Produit INNER JOIN Categorie
+		USING (CodeCateg)
+	WHERE NomCateg = "Desserts";
 ```
 
 Si on souhaite maintenant le nom de catégorie et le nombre de produits associés, avec une jointure interne, voici comment faire.
